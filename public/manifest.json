@@ -1,7 +1,7 @@
 {
-  "name": "Year in Code - Your AI Coding Year Wrapped",
-  "short_name": "Year in Code",
-  "description": "Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first, completely free.",
+  "name": "Wrapped | GitHub × AI Developer Recaps",
+  "short_name": "Wrapped",
+  "description": "Create shareable GitHub and AI coding recaps with contributions, token usage, and activity heatmaps.",
   "start_url": "/projects/wrapped/",
   "display": "standalone",
   "background_color": "#000000",
@@ -24,8 +24,8 @@
   "categories": ["developer tools", "productivity", "analytics"],
   "screenshots": [
     {
-      "src": "/projects/wrapped/year-in-code-og-image.png",
-      "sizes": "1200x630",
+      "src": "/projects/wrapped/github-ai-wrapped-2026.png",
+      "sizes": "1344x1558",
       "type": "image/png"
     }
   ]

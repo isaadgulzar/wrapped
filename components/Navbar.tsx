@@ -14,9 +14,9 @@ export default function Navbar() {
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
             <Image
-              src="/projects/wrapped/logo.png"
-              alt="Year in Code Logo"
-              width={96}
+              src="/projects/wrapped/wrapped-logo.svg"
+              alt="Wrapped"
+              width={138}
               height={48}
               className="h-8 sm:h-12 w-auto"
               priority
@@ -46,7 +46,7 @@ export default function Navbar() {
 
             {/* GitHub Button */}
             <a
-              href="https://github.com/isaadgulzar/year-in-code"
+              href="https://github.com/isaadgulzar/wrapped"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-2 py-1.5 md:px-4 md:py-2.5 rounded-xl bg-gray-800/60 hover:bg-gray-800 border border-gray-700/50 transition-all hover:scale-105 group"
@@ -75,7 +75,7 @@ export default function Navbar() {
               className="transition-all hover:scale-105"
             >
               <Image
-                alt="Year in Code - Spotify Wrapped for your claude coding year! | Product Hunt"
+                alt="Wrapped on Product Hunt"
                 src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1054833&theme=light&t=1766825284609"
                 width={250}
                 height={54}

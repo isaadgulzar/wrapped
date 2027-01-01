@@ -1,9 +1,9 @@
 <div align="center">
-    <img src="public/logo.png" alt="Year in Code" width="120" height="120">
-    <h1>Year in Code</h1>
-    <p><strong>Discover your coding journey — from your very first commit to today</strong></p>
+    <img src="public/wrapped-logo.svg" alt="Wrapped" width="276" height="56">
+    <h1>Wrapped</h1>
+    <p><strong>Your GitHub and AI coding year, ready to share</strong></p>
 
-[![GitHub](https://img.shields.io/github/stars/isaadgulzar/year-in-code?style=social)](https://github.com/isaadgulzar/year-in-code)
+[![GitHub](https://img.shields.io/github/stars/isaadgulzar/wrapped?style=social)](https://github.com/isaadgulzar/wrapped)
 [![Website](https://img.shields.io/badge/website-live-orange)](https://saadgulzar.dev/projects/wrapped)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -94,9 +94,9 @@ npx -y ccusage@latest daily --sections daily,monthly,session --by-agent --since 
 
 ---
 
-## Why Year in Code?
+## Why Wrapped?
 
-Year in Code transforms your coding data into an engaging year-in-review experience:
+Wrapped transforms your coding data into an engaging year-in-review experience:
 
 - 🎁 **Wrapped Experience**: Inspired by Spotify Wrapped and GitHub Wrapped
 - 🎯 **Unique Insight**: Discover which year of coding you're in — from your very first commit!
@@ -116,8 +116,8 @@ Year in Code transforms your coding data into an engaging year-in-review experie
 
 ```bash
 # Clone the repository
-git clone https://github.com/isaadgulzar/year-in-code.git
-cd year-in-code
+git clone https://github.com/isaadgulzar/wrapped.git
+cd wrapped
 
 # Install dependencies
 npm install
@@ -249,10 +249,10 @@ Special thanks to **[@winXzorin](https://x.com/winXzorin)** (Eren) for requestin
 
 ## Support & Community
 
-- 🐛 [Report a bug](https://github.com/isaadgulzar/year-in-code/issues)
-- 💡 [Request a feature](https://github.com/isaadgulzar/year-in-code/issues)
-- 💬 [Join discussions](https://github.com/isaadgulzar/year-in-code/discussions)
-- ⭐ [Star on GitHub](https://github.com/isaadgulzar/year-in-code) - Show your support!
+- 🐛 [Report a bug](https://github.com/isaadgulzar/wrapped/issues)
+- 💡 [Request a feature](https://github.com/isaadgulzar/wrapped/issues)
+- 💬 [Join discussions](https://github.com/isaadgulzar/wrapped/discussions)
+- ⭐ [Star on GitHub](https://github.com/isaadgulzar/wrapped) - Show your support!
 
 ## Related Projects
 
@@ -265,7 +265,7 @@ Special thanks to **[@winXzorin](https://x.com/winXzorin)** (Eren) for requestin
 <div align="center">
     <p><strong>Built with ❤️ for developers worldwide</strong></p>
     <p>
-        <a href="https://github.com/isaadgulzar/year-in-code">GitHub</a> •
+        <a href="https://github.com/isaadgulzar/wrapped">GitHub</a> •
         <a href="https://saadgulzar.dev/projects/wrapped">Website</a> •
         <a href="https://x.com/isaadgulzar">Twitter</a>
     </p>

@@ -99,8 +99,8 @@ export default function GitHubWrappedCard({
           </div>
           <div className="mt-auto pt-10">
             <img
-              src="/projects/wrapped/logo.png"
-              alt="Year in Code"
+              src="/projects/wrapped/wrapped-logo.svg"
+              alt="Wrapped"
               className="h-8 w-auto"
             />
             <p className="mt-2 whitespace-nowrap text-xs text-gray-400">

@@ -13,9 +13,9 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://saadgulzar.dev/projects/wrapped'),
 
-  title: 'Year in Code - Your AI Coding Year Wrapped',
+  title: 'Wrapped | GitHub × AI Developer Recaps',
   description:
-    'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. See your tokens, streaks, top models, and more. 100% privacy-first, completely free.',
+    'Create shareable GitHub and AI coding recaps with contributions, token usage, and activity heatmaps.',
 
   // Icons
   icons: {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     other: [
       {
         rel: 'mask-icon',
-        url: '/projects/wrapped/logo.png',
+        url: '/projects/wrapped/wrapped-logo.svg',
       },
     ],
   },
@@ -53,17 +53,17 @@ export const metadata: Metadata = {
 
   // Open Graph (Facebook, LinkedIn, Discord)
   openGraph: {
-    title: 'Year in Code - Your AI Coding Year Wrapped',
+    title: 'Wrapped | GitHub × AI Developer Recaps',
     description:
-      'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first, completely free.',
+      'Create shareable GitHub and AI coding recaps with contributions, token usage, and activity heatmaps.',
     url: 'https://saadgulzar.dev/projects/wrapped',
-    siteName: 'Year in Code',
+    siteName: 'Wrapped',
     images: [
       {
-        url: 'https://saadgulzar.dev/projects/wrapped/year-in-code-og-image-git.png',
-        width: 2400,
-        height: 1260,
-        alt: 'Year in Code - AI Coding Year Wrapped',
+        url: 'https://saadgulzar.dev/projects/wrapped/github-ai-wrapped-2026.png',
+        width: 1344,
+        height: 1558,
+        alt: 'Wrapped GitHub and AI coding recap',
       },
     ],
     locale: 'en_US',
@@ -73,11 +73,11 @@ export const metadata: Metadata = {
   // Twitter
   twitter: {
     card: 'summary_large_image',
-    title: 'Year in Code - Your AI Coding Year Wrapped',
+    title: 'Wrapped | GitHub × AI Developer Recaps',
     description:
-      'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first.',
+      'Create shareable GitHub and AI coding recaps with contributions, token usage, and activity heatmaps.',
     images: [
-      'https://saadgulzar.dev/projects/wrapped/year-in-code-og-image-git.png',
+      'https://saadgulzar.dev/projects/wrapped/github-ai-wrapped-2026.png',
     ],
     // Add your Twitter handle here when you have one
     // creator: "@yourtwitterhandle",
@@ -102,9 +102,9 @@ export const metadata: Metadata = {
     'code metrics',
     'programming statistics',
   ],
-  authors: [{ name: 'Year in Code', url: 'https://saadgulzar.dev' }],
+  authors: [{ name: 'Wrapped', url: 'https://saadgulzar.dev' }],
   creator: 'Saad Gulzar',
-  publisher: 'Year in Code',
+  publisher: 'Wrapped',
 
   // Misc
   robots: {
@@ -143,9 +143,9 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Year in Code',
+    name: 'Wrapped',
     description:
-      'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first.',
+      'Create shareable GitHub and AI coding recaps with contributions, token usage, and activity heatmaps.',
     url: 'https://saadgulzar.dev/projects/wrapped',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',

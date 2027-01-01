@@ -406,7 +406,7 @@ export default function ReportPage() {
               stats?.topModels[0]?.model || 'N/A'
             )}\n\nGet your wrapped at https://saadgulzar.dev/projects/wrapped/${
               stats?.year
-            }/upload\n\n#YearInCode #ClaudeCode #CCUsage #DevTools #BuildInPublic #Wrapped${stats?.year}`
+            }/upload\n\n#Wrapped #ClaudeCode #CCUsage #DevTools #BuildInPublic #Wrapped${stats?.year}`
           )
         } else {
           text = encodeURIComponent(
@@ -418,7 +418,7 @@ export default function ReportPage() {
               stats?.topModels[0]?.model || 'N/A'
             }\n\nGet your GitHub wrapped at https://saadgulzar.dev/projects/wrapped/${
               stats?.year
-            }/github/${githubUsername}\n\n#YearInCode #GitHub #GitHubWrapped #DevTools #BuildInPublic #Wrapped${stats?.year}`
+            }/github/${githubUsername}\n\n#Wrapped #GitHub #GitHubWrapped #DevTools #BuildInPublic #Wrapped${stats?.year}`
           )
         }
 
@@ -855,8 +855,8 @@ export default function ReportPage() {
                 {/* Footer - URL - Horizontal on mobile, vertical on desktop */}
                 <div className="flex md:flex-col items-end  md:items-start gap-3 md:gap-2 text-gray-400 mt-2">
                   <Image
-                    src="/projects/wrapped/logo.png"
-                    alt="Year in Code Logo"
+                    src="/projects/wrapped/wrapped-logo.svg"
+                    alt="Wrapped"
                     width={100}
                     height={50}
                     className="h-10 max-w-max"
