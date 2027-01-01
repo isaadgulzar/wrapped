@@ -115,7 +115,7 @@ export default function CombinedCard({
       <div className="flex items-center justify-center gap-2">
         <div className="flex shrink-0 items-center -space-x-1">
           <img
-            src="https://cdn.simpleicons.org/github/ffffff"
+            src="/projects/wrapped/github-mark.svg"
             alt="GitHub"
             className="h-7 w-7 sm:h-8 sm:w-8"
           />

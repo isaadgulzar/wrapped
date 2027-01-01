@@ -34,7 +34,7 @@ export default function GitHubWrappedCard({
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center gap-2 text-sm">
             <img
-              src="https://cdn.simpleicons.org/github/ffffff"
+              src="/projects/wrapped/github-mark.svg"
               alt="GitHub"
               className="h-6 w-6"
             />

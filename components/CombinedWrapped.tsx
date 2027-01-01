@@ -77,6 +77,13 @@ export default function CombinedWrapped({ year }: { year: string }) {
   const [copyStatus, setCopyStatus] = useState<
     'idle' | 'copying' | 'copied' | 'error'
   >('idle')
+  const [downloadStatus, setDownloadStatus] = useState<
+    'idle' | 'working' | 'done' | 'error'
+  >('idle')
+  const [shareStatus, setShareStatus] = useState<
+    'idle' | 'working' | 'done' | 'copied' | 'error'
+  >('idle')
+  const [actionError, setActionError] = useState('')
   const cardRef = useRef<HTMLDivElement>(null)
 
   const generate = async () => {
@@ -195,6 +202,7 @@ export default function CombinedWrapped({ year }: { year: string }) {
 
   const copyCard = async () => {
     if (!cardRef.current) return
+    setActionError('')
     setCopyStatus('copying')
     try {
       const card = cardRef.current.firstElementChild as HTMLElement | null
@@ -212,26 +220,54 @@ export default function CombinedWrapped({ year }: { year: string }) {
       setCopyStatus('copied')
     } catch {
       setCopyStatus('error')
+      setActionError('Could not copy the image. Try Download instead.')
     }
     window.setTimeout(() => setCopyStatus('idle'), 2500)
   }
 
   const downloadCard = async () => {
-    const image = await getCardImage()
-    if (!image) return
-    const link = document.createElement('a')
-    link.download = `GitHub-AI-wrapped-${year}.png`
-    link.href = image.dataUrl
-    link.click()
+    setActionError('')
+    setDownloadStatus('working')
+    try {
+      const image = await getCardImage()
+      if (!image) throw new Error('Recap card is missing')
+      const url = URL.createObjectURL(image.blob)
+      const link = document.createElement('a')
+      link.download = `GitHub-AI-wrapped-${year}.png`
+      link.href = url
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
+      setDownloadStatus('done')
+    } catch {
+      setDownloadStatus('error')
+      setActionError('Could not download the image. Please try again.')
+    }
+    window.setTimeout(() => setDownloadStatus('idle'), 2500)
   }
 
   const shareCard = async () => {
-    if (navigator.share)
-      await navigator.share({
-        title: `GitHub × AI Wrapped ${year}`,
-        text: `My GitHub × AI Wrapped ${year}`,
-      })
-    else await copyCard()
+    setActionError('')
+    setShareStatus('working')
+    const url = window.location.href
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `GitHub × AI Wrapped ${year}`, url })
+        setShareStatus('done')
+      } else {
+        await navigator.clipboard.writeText(url)
+        setShareStatus('copied')
+      }
+    } catch (cause) {
+      if (cause instanceof Error && cause.name === 'AbortError') {
+        setShareStatus('idle')
+        return
+      }
+      setShareStatus('error')
+      setActionError('Could not share the recap. Try Copy or Download instead.')
+    }
+    window.setTimeout(() => setShareStatus('idle'), 2500)
   }
 
   return (
@@ -246,7 +282,7 @@ export default function CombinedWrapped({ year }: { year: string }) {
               >
                 <span className="flex -space-x-1">
                   <img
-                    src="https://cdn.simpleicons.org/github/ffffff"
+                    src="/projects/wrapped/github-mark.svg"
                     alt="GitHub"
                     className="h-4 w-4"
                   />
@@ -268,7 +304,7 @@ export default function CombinedWrapped({ year }: { year: string }) {
                 className={`flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold sm:text-base ${view === 'github' ? 'tab-active-gradient text-white' : 'text-gray-400 hover:text-white'}`}
               >
                 <img
-                  src="https://cdn.simpleicons.org/github/ffffff"
+                  src="/projects/wrapped/github-mark.svg"
                   alt="GitHub"
                   className="h-4 w-4"
                 />
@@ -422,17 +458,38 @@ export default function CombinedWrapped({ year }: { year: string }) {
               </button>
               <button
                 onClick={downloadCard}
-                className="rounded-lg bg-gradient-to-r from-orange-500 to-pink-600 px-3 py-2 text-sm font-semibold text-white flex-1"
+                disabled={downloadStatus === 'working'}
+                className={`rounded-lg px-3 py-2 text-sm font-semibold text-white flex-1 disabled:opacity-70 ${downloadStatus === 'done' ? 'bg-green-500' : downloadStatus === 'error' ? 'bg-red-500' : 'bg-gradient-to-r from-orange-500 to-pink-600'}`}
               >
-                Download
+                {downloadStatus === 'working'
+                  ? 'Preparing…'
+                  : downloadStatus === 'done'
+                    ? '✓ Downloaded'
+                    : downloadStatus === 'error'
+                      ? 'Download failed'
+                      : 'Download'}
               </button>
               <button
                 onClick={shareCard}
-                className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-3 py-2 text-sm font-semibold text-white flex-1"
+                disabled={shareStatus === 'working'}
+                className={`rounded-lg px-3 py-2 text-sm font-semibold text-white flex-1 disabled:opacity-70 ${shareStatus === 'done' || shareStatus === 'copied' ? 'bg-green-500' : shareStatus === 'error' ? 'bg-red-500' : 'bg-gradient-to-r from-blue-500 to-purple-600'}`}
               >
-                Share
+                {shareStatus === 'working'
+                  ? 'Preparing…'
+                  : shareStatus === 'done'
+                    ? '✓ Shared'
+                    : shareStatus === 'copied'
+                      ? '✓ Link copied'
+                      : shareStatus === 'error'
+                        ? 'Share failed'
+                        : 'Share'}
               </button>
             </div>
+            {actionError && (
+              <p role="alert" className="mt-2 text-center text-sm text-red-400">
+                {actionError}
+              </p>
+            )}
             <div className="hidden mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-gray-700 bg-gray-900/70 p-5">
                 <p className="text-xs uppercase tracking-wider text-gray-500">

@@ -360,7 +360,7 @@ export default function UploadPage({
                   </svg>
                   <span className="flex -space-x-1">
                     <img
-                      src="https://cdn.simpleicons.org/github/ffffff"
+                      src="/projects/wrapped/github-mark.svg"
                       alt="GitHub"
                       className="h-5 w-5"
                     />
@@ -420,7 +420,7 @@ export default function UploadPage({
                 >
                   <span className="flex items-center gap-2">
                     <img
-                      src="https://cdn.simpleicons.org/github/ffffff"
+                      src="/projects/wrapped/github-mark.svg"
                       alt="GitHub"
                       className="h-5 w-5"
                     />
