@@ -184,9 +184,19 @@ export default function CombinedCard({
       </div>
       <a
         href="https://saadgulzar.dev/projects/wrapped"
-        className="mt-5 block text-center text-[11px] text-slate-400 hover:text-white sm:text-xs"
+        className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-sky-400 hover:text-sky-300 sm:text-xs"
       >
-        saadgulzar.dev/projects/wrapped
+        <svg
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+        >
+          <path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7" />
+        </svg>
+        https://saadgulzar.dev/projects/wrapped
       </a>
     </div>
   )
