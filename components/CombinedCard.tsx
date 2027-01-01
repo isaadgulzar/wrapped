@@ -182,6 +182,12 @@ export default function CombinedCard({
         <Activity data={github.dailyData} year={year} kind="github" />
         <Activity data={ai.dailyData} year={year} kind="ai" />
       </div>
+      <a
+        href="https://saadgulzar.dev/projects/wrapped"
+        className="mt-5 block text-center text-[11px] text-slate-400 hover:text-white sm:text-xs"
+      >
+        saadgulzar.dev/projects/wrapped
+      </a>
     </div>
   )
 }
