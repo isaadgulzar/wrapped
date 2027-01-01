@@ -10,11 +10,7 @@
 </div>
 
 <div align="center">
-    <img src="public/year-in-code-og-image-git.png" alt="Year in Code Screenshot" width="600">
-</div>
-
-<div align="center">
-    <img src="public/year-in-code-og-image.png" alt="Year in Code Screenshot" width="600">
+    <img src="public/github-ai-wrapped-2026.png" alt="GitHub × AI Wrapped 2026 recap showing contributions and token activity" width="600">
 </div>
 
 ---
@@ -95,14 +91,6 @@ npx -y ccusage@latest daily --sections daily,monthly,session --by-agent --since 
 4. 🎉 Generate your wrapped report
 
 **What you'll get:** AI token totals, GitHub contribution totals, year-long heatmaps, and a card you can copy or download.
-
-<div align="center">
-    <img src="public/2025-cc-wrapped-preview-image-github.png" alt="Year in Code Screenshot" width="600">
-</div>
-
-<div align="center">
-    <img src="public/2025-cc-wrapped-preview-image.png" alt="Year in Code Screenshot" width="600">
-</div>
 
 ---
 
