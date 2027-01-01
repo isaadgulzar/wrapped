@@ -404,9 +404,9 @@ export default function ReportPage() {
               stats?.longestStreak || 0
             } day streak going\n⚡ Top model: ${formatModelName(
               stats?.topModels[0]?.model || 'N/A'
-            )}\n\nGet your wrapped at yearincode.xyz/${
+            )}\n\nGet your wrapped at https://saadgulzar.dev/projects/wrapped/${
               stats?.year
-            }\n\n#YearInCode #ClaudeCode #CCUsage #DevTools #BuildInPublic #Wrapped2025`
+            }/upload\n\n#YearInCode #ClaudeCode #CCUsage #DevTools #BuildInPublic #Wrapped${stats?.year}`
           )
         } else {
           text = encodeURIComponent(
@@ -416,9 +416,9 @@ export default function ReportPage() {
               stats?.longestStreak || 0
             } day streak\n⚡ Top language: ${
               stats?.topModels[0]?.model || 'N/A'
-            }\n\nGet your GitHub wrapped at yearincode.xyz/${
+            }\n\nGet your GitHub wrapped at https://saadgulzar.dev/projects/wrapped/${
               stats?.year
-            }\n\n#YearInCode #GitHub #GitHubWrapped #DevTools #BuildInPublic #Wrapped2025`
+            }/github/${githubUsername}\n\n#YearInCode #GitHub #GitHubWrapped #DevTools #BuildInPublic #Wrapped${stats?.year}`
           )
         }
 
