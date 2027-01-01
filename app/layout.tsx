@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import { Analytics } from '@vercel/analytics/react'
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
   variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: '300 700',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://yearincode.xyz'),
+  metadataBase: new URL('https://saadgulzar.dev/projects/wrapped'),
 
   title: 'Year in Code - Your AI Coding Year Wrapped',
   description:
@@ -20,33 +20,47 @@ export const metadata: Metadata = {
   // Icons
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.png', type: 'image/png', sizes: '32x32' },
-      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
-      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+      { url: '/projects/wrapped/favicon.ico', sizes: 'any' },
+      { url: '/projects/wrapped/icon.png', type: 'image/png', sizes: '32x32' },
+      {
+        url: '/projects/wrapped/icon-192.png',
+        type: 'image/png',
+        sizes: '192x192',
+      },
+      {
+        url: '/projects/wrapped/icon-512.png',
+        type: 'image/png',
+        sizes: '512x512',
+      },
     ],
-    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [
+      {
+        url: '/projects/wrapped/apple-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
     other: [
       {
         rel: 'mask-icon',
-        url: '/logo.png',
+        url: '/projects/wrapped/logo.png',
       },
     ],
   },
 
   // Manifest for PWA
-  manifest: '/manifest.json',
+  manifest: '/projects/wrapped/manifest.json',
 
   // Open Graph (Facebook, LinkedIn, Discord)
   openGraph: {
     title: 'Year in Code - Your AI Coding Year Wrapped',
     description:
       'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first, completely free.',
-    url: 'https://yearincode.xyz',
+    url: 'https://saadgulzar.dev/projects/wrapped',
     siteName: 'Year in Code',
     images: [
       {
-        url: 'https://yearincode.xyz/year-in-code-og-image-git.png',
+        url: 'https://saadgulzar.dev/projects/wrapped/year-in-code-og-image-git.png',
         width: 2400,
         height: 1260,
         alt: 'Year in Code - AI Coding Year Wrapped',
@@ -62,7 +76,9 @@ export const metadata: Metadata = {
     title: 'Year in Code - Your AI Coding Year Wrapped',
     description:
       'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first.',
-    images: ['https://yearincode.xyz/year-in-code-og-image-git.png'],
+    images: [
+      'https://saadgulzar.dev/projects/wrapped/year-in-code-og-image-git.png',
+    ],
     // Add your Twitter handle here when you have one
     // creator: "@yourtwitterhandle",
   },
@@ -114,7 +130,7 @@ export const metadata: Metadata = {
 
   // Alternative languages
   alternates: {
-    canonical: 'https://yearincode.xyz',
+    canonical: 'https://saadgulzar.dev/projects/wrapped',
   },
 }
 
@@ -130,7 +146,7 @@ export default function RootLayout({
     name: 'Year in Code',
     description:
       'Generate beautiful Spotify Wrapped-style reports for your Claude Code usage. 100% privacy-first.',
-    url: 'https://yearincode.xyz',
+    url: 'https://saadgulzar.dev/projects/wrapped',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
     offers: {

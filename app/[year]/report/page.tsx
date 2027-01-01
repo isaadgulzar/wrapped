@@ -13,6 +13,7 @@ import { parseGitHubStats } from '@/lib/github-parser'
 export default function ReportPage() {
   const [stats, setStats] = useState<YearStats | null>(null)
   const [selectedTool, setSelectedTool] = useState<string>('claude-code')
+  const [selectedAgent, setSelectedAgent] = useState<string>('claude')
   const [githubUsername, setGithubUsername] = useState<string>('')
   const [isDownloading, setIsDownloading] = useState(false)
   const [isCopying, setIsCopying] = useState(false)
@@ -36,6 +37,7 @@ export default function ReportPage() {
       // Try to get data from sessionStorage
       const statsData = sessionStorage.getItem('wrappedStats')
       const tool = sessionStorage.getItem('selectedTool') || 'claude-code'
+      const agent = sessionStorage.getItem('selectedAgent') || 'claude'
       const username = sessionStorage.getItem('githubUsername') || ''
       const cachedYear = sessionStorage.getItem('wrappedYear') || ''
 
@@ -64,6 +66,7 @@ export default function ReportPage() {
 
             setStats(stats)
             setSelectedTool('github')
+            setSelectedAgent('github')
             setGithubUsername(urlUsername)
           } catch (error) {
             toast.error('Failed to fetch GitHub data', {
@@ -81,6 +84,7 @@ export default function ReportPage() {
             const wrappedStats = JSON.parse(statsData)
             setStats(wrappedStats)
             setSelectedTool(tool)
+            setSelectedAgent(agent)
             setGithubUsername(username)
           } catch (error) {
             console.error('Error parsing stats:', error)
@@ -95,6 +99,7 @@ export default function ReportPage() {
           const wrappedStats = JSON.parse(statsData)
           setStats(wrappedStats)
           setSelectedTool(tool)
+          setSelectedAgent(agent)
           setGithubUsername(username)
         } catch (error) {
           console.error('Error parsing stats:', error)
@@ -156,6 +161,7 @@ export default function ReportPage() {
     // Create a map of dates to activity levels
     const activityMap = new Map<string, number>()
     const maxTokens = Math.max(...stats.dailyData.map(d => d.tokens))
+    const year = stats.year
 
     stats.dailyData.forEach(day => {
       const level = day.tokens > 0 ? Math.ceil((day.tokens / maxTokens) * 4) : 0
@@ -163,7 +169,6 @@ export default function ReportPage() {
     })
 
     // Generate heatmap organized by MONTHS (12 columns)
-    const year = stats.year
     const months: Array<Array<{ date: string; level: number }>> = []
 
     // For each month (0-11)
@@ -175,7 +180,8 @@ export default function ReportPage() {
       for (let day = 1; day <= daysInMonth; day++) {
         const date = new Date(year, month, day)
         const dateStr = date.toISOString().split('T')[0]
-        const level = activityMap.get(dateStr) || 0
+        const level =
+          activityMap.get(dateStr) || activityMap.get(dateStr.slice(0, 7)) || 0
 
         monthData.push({ date: dateStr, level })
       }
@@ -265,7 +271,7 @@ export default function ReportPage() {
     if (!stats || !githubUsername || submittedToLeaderboard) return
 
     try {
-      const response = await fetch('/api/leaderboard/submit', {
+      const response = await fetch('/projects/wrapped/api/leaderboard/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -440,7 +446,7 @@ export default function ReportPage() {
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex items-center justify-center px-4">
         <div className="text-center w-full max-w-md mx-auto flex flex-col items-center">
           <Image
-            src="/loader.gif"
+            src="/projects/wrapped/loader.gif"
             alt="Loading..."
             width={128}
             height={128}
@@ -474,7 +480,30 @@ export default function ReportPage() {
           },
         }}
       />
-      <div className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] bg-gradient-to-br from-gray-900 via-gray-800 to-black flex items-center justify-center p-4 sm:p-8 overflow-auto">
+      <div className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col items-center justify-center p-4 sm:p-8 overflow-auto">
+        {selectedTool === 'github' && (
+          <div className="mb-6 text-center">
+            <div className="mb-5 inline-flex rounded-lg border border-gray-700 bg-gray-900/80 p-1">
+              <button className="tab-active-gradient rounded-md px-4 py-2 text-sm font-semibold text-white">
+                GitHub
+              </button>
+              <button
+                onClick={() =>
+                  (window.location.href = `/projects/wrapped/${stats?.year || year}/upload?tab=githubxai`)
+                }
+                className="rounded-md px-4 py-2 text-sm font-semibold text-gray-400 hover:text-white"
+              >
+                GitHub × AI
+              </button>
+            </div>
+            <p className="text-sm text-purple-400">
+              {stats?.year} developer recap
+            </p>
+            <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+              GitHub Wrapped
+            </h1>
+          </div>
+        )}
         <div className="w-full" style={{ maxWidth: '540px' }}>
           {/* Language Selector (GitHub only) */}
           {selectedTool === 'github' && stats && stats.topModels.length > 0 && (
@@ -507,10 +536,21 @@ export default function ReportPage() {
               <div className="flex-1 flex flex-col justify-start">
                 {/* Header */}
                 <div className="flex items-center gap-2 text-white mb-3">
-                  {selectedTool === 'claude-code' ? (
+                  {selectedAgent === 'codex' ? (
+                    <>
+                      <img
+                        src="https://brand-svg.com/svg/codex.svg"
+                        alt="Codex"
+                        className="h-7 w-7"
+                      />
+                      <span className="text-sm font-semibold text-white">
+                        Codex
+                      </span>
+                    </>
+                  ) : selectedTool === 'claude-code' ? (
                     <>
                       <Image
-                        src="/claude-logo.svg"
+                        src="/projects/wrapped/claude-logo.svg"
                         alt="Claude Code Logo"
                         width={50}
                         height={50}
@@ -730,6 +770,38 @@ export default function ReportPage() {
                     </div>
                   </div>
 
+                  {selectedTool === 'claude-code' &&
+                    stats.agentBreakdown &&
+                    stats.agentBreakdown.length > 0 && (
+                      <div className="mb-5 rounded-lg border border-gray-700/60 bg-gray-900/40 p-3">
+                        <p className="mb-2 text-xs uppercase tracking-wide text-gray-400">
+                          Usage by agent
+                        </p>
+                        <div className="space-y-2 text-sm">
+                          {stats.agentBreakdown.map(agent => (
+                            <div
+                              key={agent.agent}
+                              className="flex items-center justify-between gap-3"
+                            >
+                              <div className="min-w-0 truncate text-gray-300">
+                                {agent.agent}
+                              </div>
+                              <div className="shrink-0 text-orange-400">
+                                {formatNumber(agent.tokens)} tokens
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        {stats.outputTokens !== undefined && (
+                          <p className="mt-2 text-xs text-gray-500">
+                            Output tokens: {formatNumber(stats.outputTokens)} ·
+                            Cost is an estimated API equivalent, not a
+                            subscription payment.
+                          </p>
+                        )}
+                      </div>
+                    )}
+
                   {/* Mobile Horizontal Heatmap (only on mobile) */}
                   <div className="md:hidden mt-4 -mb-5">
                     <div className="flex flex-wrap gap-[1px]">
@@ -783,7 +855,7 @@ export default function ReportPage() {
                 {/* Footer - URL - Horizontal on mobile, vertical on desktop */}
                 <div className="flex md:flex-col items-end  md:items-start gap-3 md:gap-2 text-gray-400 mt-2">
                   <Image
-                    src="/logo.png"
+                    src="/projects/wrapped/logo.png"
                     alt="Year in Code Logo"
                     width={100}
                     height={50}
@@ -934,84 +1006,6 @@ export default function ReportPage() {
               <span className="text-base">←</span>
               Go back
             </Link>
-          </div>
-
-          {/* Leaderboard Opt-in (GitHub only) */}
-          {selectedTool === 'github' && githubUsername && (
-            <div className="mt-6 w-full px-8 sm:px-0">
-              <div className="bg-gray-800/60 rounded-xl p-4 sm:p-6 border border-gray-700/50">
-                <div className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    id="leaderboard-optin"
-                    checked={submitToLeaderboard}
-                    onChange={e => {
-                      setSubmitToLeaderboard(e.target.checked)
-                      if (e.target.checked) {
-                        handleLeaderboardSubmit()
-                      }
-                    }}
-                    disabled={submittedToLeaderboard}
-                    className="mt-1 w-4 h-4 rounded border-gray-600 text-orange-500 focus:ring-orange-500 focus:ring-offset-gray-800"
-                  />
-                  <div className="flex-1">
-                    <label
-                      htmlFor="leaderboard-optin"
-                      className="text-sm sm:text-base font-medium text-white cursor-pointer"
-                    >
-                      {submittedToLeaderboard ? (
-                        <span className="flex items-center gap-2">
-                          ✓ Added to Public Leaderboard
-                          <Link
-                            href={`/leaderboard/${year}`}
-                            className="text-orange-500 hover:text-orange-400 underline"
-                          >
-                            View Leaderboard →
-                          </Link>
-                        </span>
-                      ) : (
-                        'Add to Public Leaderboard'
-                      )}
-                    </label>
-                    <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                      Share your stats publicly and compete with other
-                      developers
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Verified Badge CTA */}
-          <div className="mt-6 w-full px-8 sm:px-0">
-            <div className="bg-gradient-to-r from-purple-900/40 to-blue-900/40 rounded-xl p-6 border border-purple-500/30">
-              <div className="text-center">
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
-                  Want a Verified Badge?
-                </h3>
-                <p className="text-sm sm:text-base text-gray-300 mb-4">
-                  Get a permanent verified badge for your portfolio or GitHub
-                  README
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
-                  <a
-                    href="https://app.yearincode.xyz"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 rounded-xl text-base font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 shadow-lg hover:scale-105 transform transition-all"
-                  >
-                    Get Verified Badge - $4.99
-                  </a>
-                  <Link
-                    href={`/leaderboard/${year}`}
-                    className="px-6 py-3 rounded-xl text-base font-medium bg-gray-800/60 text-white hover:bg-gray-800 border border-gray-700/50 hover:scale-105 transform transition-all"
-                  >
-                    View Leaderboard
-                  </Link>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div className="hidden">

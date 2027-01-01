@@ -3,7 +3,8 @@ import { YearStats } from './parser'
 
 export interface CcusageDailyJsonOutput {
   daily: Array<{
-    date: string
+    date?: string
+    period?: string
     inputTokens: number
     outputTokens: number
     cacheCreationTokens: number
@@ -11,6 +12,7 @@ export interface CcusageDailyJsonOutput {
     totalTokens: number
     totalCost: number
     modelsUsed: string[]
+    models?: Record<string, { totalTokens?: number; tokens?: number } | number>
     modelBreakdowns?: Array<{
       modelName: string
       inputTokens: number
@@ -31,26 +33,87 @@ export interface CcusageDailyJsonOutput {
   }
 }
 
+type UnifiedRow = CcusageDailyJsonOutput['daily'][number] & {
+  agent?: string
+  metadata?: { agents?: string[] }
+}
+
 export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
   console.log('[Ccusage Daily Parser] Parsing ccusage daily JSON output')
 
-  if (!json.daily || json.daily.length === 0) {
+  const source = json as unknown as Record<string, unknown>
+  const dailyInput = Array.isArray(source.daily)
+    ? (source.daily as CcusageDailyJsonOutput['daily'])
+    : Array.isArray(source.monthly)
+      ? (source.monthly as CcusageDailyJsonOutput['daily'])
+      : Array.isArray(source.data)
+        ? (source.data as CcusageDailyJsonOutput['daily'])
+        : []
+  const suppliedTotals =
+    source.totals && typeof source.totals === 'object'
+      ? (source.totals as Partial<CcusageDailyJsonOutput['totals']>)
+      : {}
+  const safeNumber = (value: unknown) =>
+    typeof value === 'number' && Number.isFinite(value) ? value : 0
+  const fallbackTotals = dailyInput.reduce(
+    (totals, day) => ({
+      inputTokens: totals.inputTokens + safeNumber(day.inputTokens),
+      outputTokens: totals.outputTokens + safeNumber(day.outputTokens),
+      cacheCreationTokens:
+        totals.cacheCreationTokens + safeNumber(day.cacheCreationTokens),
+      cacheReadTokens: totals.cacheReadTokens + safeNumber(day.cacheReadTokens),
+      totalTokens: totals.totalTokens + safeNumber(day.totalTokens),
+      totalCost: totals.totalCost + safeNumber(day.totalCost),
+    }),
+    {
+      inputTokens: 0,
+      outputTokens: 0,
+      cacheCreationTokens: 0,
+      cacheReadTokens: 0,
+      totalTokens: 0,
+      totalCost: 0,
+    }
+  )
+  const totals = {
+    ...fallbackTotals,
+    ...Object.fromEntries(
+      Object.entries(suppliedTotals).map(([key, value]) => [
+        key,
+        safeNumber(value),
+      ])
+    ),
+  } as CcusageDailyJsonOutput['totals']
+
+  if (dailyInput.length === 0) {
     throw new Error('No daily data found in ccusage output')
   }
 
-  // Convert daily data
-  const dailyData = json.daily.map(day => ({
-    date: day.date,
-    tokens: day.totalTokens,
-    cost: day.totalCost,
-    models: new Map<string, number>(),
+  // Unified ccusage reports call the period field `period`; older Claude
+  // exports use `date`.
+  const dailyRows = dailyInput.map(day => ({
+    ...day,
+    date: day.date || day.period || '',
   }))
 
+  const dailyData = dailyRows
+    .filter(day => day.date)
+    .map(day => ({
+      date: day.date as string,
+      tokens:
+        safeNumber(day.totalTokens) ||
+        safeNumber(day.inputTokens) +
+          safeNumber(day.outputTokens) +
+          safeNumber(day.cacheCreationTokens) +
+          safeNumber(day.cacheReadTokens),
+      cost: safeNumber(day.totalCost),
+      models: new Map<string, number>(),
+    }))
+
   // Calculate year from first date
-  const year = new Date(json.daily[0].date).getFullYear()
+  const year = new Date(dailyData[0]?.date || '').getFullYear()
 
   // Calculate streaks
-  const sortedDates = json.daily.map(d => d.date).sort()
+  const sortedDates = dailyData.map(d => d.date).sort()
   let longestStreak = 0
   let currentStreak = 0
 
@@ -88,7 +151,29 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
 
   // Aggregate model usage from all days
   const modelMap = new Map<string, number>()
-  for (const day of json.daily) {
+  const agentMap = new Map<
+    string,
+    { tokens: number; outputTokens: number; cost: number }
+  >()
+  const monthMap = new Map<string, { tokens: number; cost: number }>()
+  for (const day of dailyRows.filter(row => row.date)) {
+    const unifiedDay = day as UnifiedRow
+    const agents = unifiedDay.metadata?.agents || [unifiedDay.agent || 'claude']
+    const agent = agents[0] || 'claude'
+    const agentStats = agentMap.get(agent) || {
+      tokens: 0,
+      outputTokens: 0,
+      cost: 0,
+    }
+    agentStats.tokens += safeNumber(day.totalTokens)
+    agentStats.outputTokens += safeNumber(day.outputTokens)
+    agentStats.cost += safeNumber(day.totalCost)
+    agentMap.set(agent, agentStats)
+    const month = (day.date as string).slice(0, 7)
+    const monthStats = monthMap.get(month) || { tokens: 0, cost: 0 }
+    monthStats.tokens += safeNumber(day.totalTokens)
+    monthStats.cost += safeNumber(day.totalCost)
+    monthMap.set(month, monthStats)
     if (day.modelBreakdowns && day.modelBreakdowns.length > 0) {
       for (const breakdown of day.modelBreakdowns) {
         // Skip if modelName is undefined or null
@@ -98,10 +183,28 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
         modelMap.set(
           breakdown.modelName,
           currentTokens +
-            breakdown.inputTokens +
-            breakdown.outputTokens +
-            breakdown.cacheCreationTokens +
-            breakdown.cacheReadTokens
+            safeNumber(breakdown.inputTokens) +
+            safeNumber(breakdown.outputTokens) +
+            safeNumber(breakdown.cacheCreationTokens) +
+            safeNumber(breakdown.cacheReadTokens)
+        )
+      }
+    } else if (day.models && typeof day.models === 'object') {
+      for (const [model, modelData] of Object.entries(
+        day.models as Record<string, unknown>
+      )) {
+        const data =
+          modelData && typeof modelData === 'object'
+            ? (modelData as Record<string, unknown>)
+            : {}
+        const modelTokens =
+          typeof modelData === 'number'
+            ? modelData
+            : safeNumber(data.totalTokens || data.tokens)
+        modelMap.set(
+          model,
+          (modelMap.get(model) || 0) +
+            (modelTokens || safeNumber(day.totalTokens))
         )
       }
     } else if (day.modelsUsed && day.modelsUsed.length > 0) {
@@ -113,7 +216,7 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
         const currentTokens = modelMap.get(model) || 0
         modelMap.set(
           model,
-          currentTokens + day.totalTokens / day.modelsUsed.length
+          currentTokens + safeNumber(day.totalTokens) / day.modelsUsed.length
         )
       }
     }
@@ -126,20 +229,20 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
       model: model.replace('claude-', '').replace(/-\d{8}/g, ''),
       tokens,
       percentage:
-        json.totals.totalTokens > 0
-          ? (tokens / json.totals.totalTokens) * 100
-          : 0,
+        totals.totalTokens > 0 ? (tokens / totals.totalTokens) * 100 : 0,
     }))
     .sort((a, b) => b.tokens - a.tokens)
     .slice(0, 5)
 
   // Find peak day
-  const peakDayData = json.daily.reduce(
-    (max, day) => (day.totalTokens > max.totalTokens ? day : max),
-    json.daily[0]
-  )
+  const peakDayData = dailyRows
+    .filter(day => day.date)
+    .reduce(
+      (max, day) => (day.totalTokens > max.totalTokens ? day : max),
+      dailyRows[0]
+    )
 
-  const peakDay = new Date(peakDayData.date).toLocaleDateString('en-US', {
+  const peakDay = new Date(peakDayData.date || '').toLocaleDateString('en-US', {
     weekday: 'long',
   })
 
@@ -147,9 +250,9 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
   const peakHour = undefined
 
   console.log('[Ccusage Daily Parser] Parsed stats:', {
-    totalTokens: json.totals.totalTokens,
-    totalCost: json.totals.totalCost,
-    activeDays: json.daily.length,
+    totalTokens: totals.totalTokens,
+    totalCost: totals.totalCost,
+    activeDays: dailyData.length,
     longestStreak,
     currentStreak: activeCurrentStreak,
     topModels: topModels.map(m => m.model),
@@ -157,15 +260,24 @@ export function parseCcusageDailyJson(json: CcusageDailyJsonOutput): YearStats {
 
   return {
     year,
-    totalTokens: json.totals.totalTokens,
-    totalCost: json.totals.totalCost,
-    activeDays: json.daily.length,
+    totalTokens: totals.totalTokens,
+    totalCost: totals.totalCost,
+    activeDays: dailyData.length,
     currentStreak: activeCurrentStreak,
     longestStreak,
-    totalSessions: json.daily.length, // Approximate: one session per day
+    totalSessions: dailyData.length, // Approximate: one session per day
     topModels,
     dailyData,
     peakDay,
     peakHour,
+    outputTokens: totals.outputTokens,
+    agentBreakdown: Array.from(agentMap.entries()).map(([agent, values]) => ({
+      agent,
+      ...values,
+    })),
+    monthlyTrend: Array.from(monthMap.entries()).map(([month, values]) => ({
+      month,
+      ...values,
+    })),
   }
 }

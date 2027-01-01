@@ -40,6 +40,14 @@ export interface YearStats {
   mostActiveDay?: string
   totalStars?: number
   yearsOfCoding?: number
+  outputTokens?: number
+  agentBreakdown?: Array<{
+    agent: string
+    tokens: number
+    outputTokens: number
+    cost: number
+  }>
+  monthlyTrend?: Array<{ month: string; tokens: number; cost: number }>
 }
 
 export function parseClaudeCodeData(entries: UsageEntry[]): YearStats {
@@ -204,7 +212,7 @@ export function parseClaudeCodeData(entries: UsageEntry[]): YearStats {
 
 export function formatNumber(num: number): string {
   if (num >= 1_000_000_000) {
-    return (num / 1_000_000_000).toFixed(1) + 'B'
+    return (num / 1_000_000_000).toFixed(1) + ' Billion'
   }
   if (num >= 1_000_000) {
     return (num / 1_000_000).toFixed(1) + 'M'

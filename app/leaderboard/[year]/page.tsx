@@ -42,7 +42,9 @@ export default function LeaderboardPage() {
         ...(search && { search }),
       })
 
-      const response = await fetch(`/api/leaderboard?${params}`)
+      const response = await fetch(
+        `/projects/wrapped/api/leaderboard?${params}`
+      )
       const data = await response.json()
 
       if (data.success) {

@@ -14,7 +14,7 @@ export default function Navbar() {
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
             <Image
-              src="/logo.png"
+              src="/projects/wrapped/logo.png"
               alt="Year in Code Logo"
               width={96}
               height={48}
@@ -33,7 +33,7 @@ export default function Navbar() {
               className="flex items-center gap-2 px-2 py-1.5 md:px-4 md:py-2.5 rounded-xl bg-gray-800/60 hover:bg-gray-800 border border-gray-700/50 transition-all hover:scale-105"
             >
               <Image
-                src="/avatar.jpg"
+                src="/projects/wrapped/avatar.jpg"
                 alt="Saad Gulzar"
                 width={20}
                 height={20}

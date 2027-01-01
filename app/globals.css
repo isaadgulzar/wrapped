@@ -25,6 +25,32 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.tab-active-gradient {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#1f2937, #1f2937) padding-box,
+    linear-gradient(90deg, #f97316, #ec4899, #9333ea) border-box;
+}
+
+.tab-active-gradient:focus,
+.tab-active-gradient:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.windows-shell-row > button {
+  margin-left: auto;
+}
+
+.windows-shell-row,
+.windows-shell-label {
+  display: none;
+}
+
+.windows-shell-row + .relative > button {
+  display: none;
+}
+
 /* Minimize page transition visual effects */
 html {
   scroll-behavior: instant;
@@ -60,4 +86,166 @@ main {
 
 .animate-gradient {
   animation: gradient 3s ease infinite;
+}
+
+.mx-auto.w-fit {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.mx-auto.w-fit > .relative.mx-auto.max-w-2xl {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mx-auto.w-fit > .relative.mx-auto.max-w-2xl > .relative {
+  min-width: 0;
+}
+
+.mx-auto.w-fit
+  > .relative.mx-auto.max-w-2xl
+  .flex.flex-col.items-center.gap-2.text-center
+  > div:nth-child(2) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mx-auto.w-fit > .relative.mx-auto.max-w-2xl h2 {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.mx-auto.w-fit:has(> .max-w-\[540px\]) {
+  max-width: 540px;
+}
+
+.mx-auto.w-fit h2 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mx-auto.w-fit .flex.flex-col.items-center.gap-2.text-center {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mx-auto.w-fit
+  .flex.flex-col.items-center.gap-2.text-center
+  > div:nth-child(2) {
+  display: contents;
+}
+
+.mx-auto.w-fit .flex.flex-col.items-center.gap-2.text-center h2 {
+  flex-basis: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .mx-auto.w-fit .flex.flex-col.items-center.gap-2.text-center {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .mx-auto.w-fit
+    .flex.flex-col.items-center.gap-2.text-center
+    > div:nth-child(2) {
+    display: contents;
+  }
+
+  .mx-auto.w-fit .flex.flex-col.items-center.gap-2.text-center h2 {
+    position: absolute;
+    top: 3.5rem;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    font-size: clamp(0.9rem, 4.5vw, 1.5rem);
+  }
+
+  .mx-auto.w-fit .flex.flex-col.items-center.gap-2.text-center + .grid {
+    margin-top: 3.75rem;
+  }
+
+  .mx-auto.w-fit .grid.grid-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mx-auto.w-fit .grid.grid-cols-3 > :first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .mx-auto.w-fit .grid.grid-cols-3 p.truncate {
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    font-size: 1.125rem !important;
+    line-height: 1.5rem !important;
+  }
+
+  .mx-auto.w-fit .grid.grid-cols-3 select {
+    width: 100%;
+  }
+
+  .mx-auto.w-fit .grid.gap-3.sm\:grid-cols-2 .mb-3 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
+
+  .mx-auto.w-fit .grid.gap-3.sm\:grid-cols-2 .mb-3 p {
+    font-size: 0.625rem;
+  }
+
+  main .grid.gap-3.sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  main .grid.gap-3.sm\:grid-cols-2 > div {
+    min-width: 0;
+    padding: 0.6rem;
+  }
+
+  main .grid.gap-3.sm\:grid-cols-2 span {
+    width: 0.45rem;
+    height: 0.45rem;
+  }
+}
+.recap-tabs > button {
+  display: inline-flex !important;
+  visibility: visible !important;
+}
+
+.mx-auto.w-fit .grid.gap-3.sm\:grid-cols-2 .overflow-x-auto {
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .mx-auto.w-fit
+    .grid.gap-3.sm\:grid-cols-2
+    .overflow-x-auto
+    span.rounded-full {
+    width: min(0.45rem, 4vw);
+    height: min(0.45rem, 4vw);
+  }
+}
+.heatmap-grid {
+  overflow: hidden !important;
+}
+
+.heatmap-grid .heatmap-dot {
+  width: min(0.625rem, 100%);
+  aspect-ratio: 1;
+  height: auto;
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .heatmap-grid .heatmap-dot {
+    width: min(0.45rem, 100%);
+  }
 }
