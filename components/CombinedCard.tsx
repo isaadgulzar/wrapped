@@ -139,7 +139,7 @@ export default function CombinedCard({
       </h2>
       <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3">
         <div className="col-span-2 min-w-0 rounded-xl bg-slate-700/50 p-3 sm:col-span-1">
-          <p className="text-[10px] uppercase tracking-widest text-slate-400">
+          <p className="text-[10px] uppercase tracking-widest text-white">
             Top language
           </p>
           {languages.length > 1 ? (
@@ -162,7 +162,7 @@ export default function CombinedCard({
           )}
         </div>
         <div className="min-w-0 rounded-xl bg-slate-700/50 p-3">
-          <p className="text-[10px] uppercase tracking-widest text-slate-400">
+          <p className="text-[10px] uppercase tracking-widest text-white">
             Contributions
           </p>
           <p className="mt-2 truncate text-lg font-bold text-[#39d353] sm:text-xl">
@@ -170,7 +170,7 @@ export default function CombinedCard({
           </p>
         </div>
         <div className="min-w-0 rounded-xl bg-slate-700/50 p-3">
-          <p className="text-[10px] uppercase tracking-widest text-slate-400">
+          <p className="text-[10px] uppercase tracking-widest text-white">
             AI tokens
           </p>
           <p className="mt-2 truncate text-lg font-bold text-orange-500 sm:text-xl">
