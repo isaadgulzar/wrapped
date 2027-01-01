@@ -120,19 +120,16 @@ export default function UploadPage({
   }, [packageManager])
 
   const getUsageCommand = useCallback(() => {
-    const sections = '--sections daily,monthly,session --by-agent'
-    if (
-      usageAgent === 'codex' ||
-      (usageAgent === 'all' && activeTab === 'codex')
-    )
-      return `${getCommandPrefix()} codex daily ${sections}`
-    if (usageAgent === 'claude' || (usageAgent === 'all' && activeTab === 'ai'))
-      return `${getCommandPrefix()} claude daily ${sections}`
-    if (usageAgent === 'gemini')
-      return `${getCommandPrefix()} gemini daily ${sections}`
-    if (usageAgent === 'copilot')
-      return `${getCommandPrefix()} copilot daily ${sections}`
-    return `${getCommandPrefix()} daily ${sections}`
+    const focusedAgent =
+      usageAgent === 'all'
+        ? activeTab === 'codex'
+          ? 'codex'
+          : activeTab === 'ai'
+            ? 'claude'
+            : null
+        : usageAgent
+    if (focusedAgent) return `${getCommandPrefix()} ${focusedAgent} daily`
+    return `${getCommandPrefix()} daily --sections daily,monthly,session --by-agent`
   }, [activeTab, getCommandPrefix, usageAgent])
 
   const handleProcess = async () => {
