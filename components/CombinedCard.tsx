@@ -147,7 +147,7 @@ export default function CombinedCard({
               aria-label="Top language"
               value={languageIndex}
               onChange={event => setLanguageIndex(Number(event.target.value))}
-              className="mt-2 w-full bg-transparent text-lg font-bold outline-none sm:text-xl"
+              className="mt-2 w-full bg-transparent text-lg font-bold text-slate-400 outline-none sm:text-xl"
             >
               {languages.map((item: any, index: number) => (
                 <option key={item.model} value={index} className="bg-slate-800">
@@ -156,7 +156,7 @@ export default function CombinedCard({
               ))}
             </select>
           ) : (
-            <p className="mt-2 truncate text-lg font-bold sm:text-xl">
+            <p className="mt-2 truncate text-lg font-bold text-slate-400 sm:text-xl">
               {language}
             </p>
           )}
