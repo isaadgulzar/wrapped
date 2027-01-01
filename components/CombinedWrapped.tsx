@@ -33,16 +33,11 @@ function CombinedSkeleton() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black px-4 py-8">
       <div className="mx-auto max-w-4xl animate-pulse">
-        <div className="mx-auto flex w-fit gap-2 rounded-lg border border-gray-700 bg-gray-900/80 p-1">
+        <div className="mx-auto mb-6 flex w-fit gap-2 rounded-lg border border-gray-700 bg-gray-900/80 p-1">
           <div className="h-10 w-44 rounded-md bg-gray-700" />
           <div className="h-10 w-28 rounded-md bg-gray-800" />
         </div>
-        <div className="mt-7 text-center">
-          <div className="mx-auto h-4 w-40 rounded bg-purple-400/20" />
-          <div className="mx-auto mt-3 h-10 w-80 rounded bg-gray-700" />
-          <div className="mx-auto mt-4 h-10 w-[32rem] max-w-full rounded bg-gray-800" />
-        </div>
-        <div className="mx-auto mt-6 w-full max-w-2xl rounded-3xl border border-gray-700 bg-gray-800/60 p-6">
+        <div className="mx-auto w-full max-w-2xl rounded-3xl border border-gray-700 bg-gray-800/60 p-6">
           <div className="mx-auto h-10 w-10 rounded-full bg-gray-700" />
           <div className="mx-auto mt-4 h-8 w-48 rounded bg-gray-700" />
           <div className="mt-6 grid grid-cols-3 gap-3">
