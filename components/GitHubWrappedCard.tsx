@@ -104,7 +104,7 @@ export default function GitHubWrappedCard({
               className="h-8 w-auto"
             />
             <p className="mt-2 whitespace-nowrap text-xs text-gray-400">
-              saadgulzar.dev/projects/wrapped/{year}
+              saadgulzar.dev/projects/wrapped/
             </p>
           </div>
         </div>
