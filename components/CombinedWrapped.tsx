@@ -227,7 +227,7 @@ export default function CombinedWrapped({ year }: { year: string }) {
     const image = await getCardImage()
     if (!image) return
     const link = document.createElement('a')
-    link.download = `combined-wrapped-${year}.png`
+    link.download = `GitHub-AI-wrapped-${year}.png`
     link.href = image.dataUrl
     link.click()
   }
