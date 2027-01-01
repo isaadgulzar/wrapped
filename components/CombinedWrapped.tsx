@@ -88,12 +88,11 @@ export default function CombinedWrapped({ year }: { year: string }) {
     setError('')
     try {
       const aiStats = parseCcusageDailyJson(JSON.parse(await file.text()))
-      const detectedYear = aiStats.year || Number(year)
       const githubRaw = await fetchGitHubUserStats(
         username.trim(),
-        detectedYear
+        Number(year)
       )
-      setGithub(parseGitHubStats(githubRaw, detectedYear))
+      setGithub(parseGitHubStats(githubRaw, Number(year)))
       setAi(aiStats)
     } catch (cause) {
       setError(
@@ -158,12 +157,11 @@ export default function CombinedWrapped({ year }: { year: string }) {
       setLoading(true)
       try {
         const aiStats = parseCcusageDailyJson(JSON.parse(storedJson))
-        const detectedYear = aiStats.year || Number(year)
         const githubRaw = await fetchGitHubUserStats(
           storedUsername,
-          detectedYear
+          Number(year)
         )
-        setGithub(parseGitHubStats(githubRaw, detectedYear))
+        setGithub(parseGitHubStats(githubRaw, Number(year)))
         setAi(aiStats)
       } catch (cause) {
         setError(
