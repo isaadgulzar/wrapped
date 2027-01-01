@@ -215,7 +215,7 @@ export default function UploadPage({
           console.log('Navigating to report page with stats:', stats)
           router.push(
             activeTab === 'combined'
-              ? `/wrapped/${year}?tab=githubxai`
+              ? `/${year}?tab=githubxai`
               : `/${year}/report`
           )
         }
@@ -233,7 +233,7 @@ export default function UploadPage({
           console.log('Navigating to report page with stats:', stats)
           router.push(
             activeTab === 'combined'
-              ? `/wrapped/${year}?tab=githubxai`
+              ? `/${year}?tab=githubxai`
               : `/${year}/report`
           )
         } else {
@@ -271,7 +271,7 @@ export default function UploadPage({
           sessionStorage.setItem('githubOnlyYear', year)
 
           console.log('Navigating to report page with GitHub stats:', stats)
-          router.push(`/wrapped/${year}?tab=github`)
+          router.push(`/${year}?tab=github`)
         } catch (error) {
           toast.dismiss('github-fetch')
           throw error

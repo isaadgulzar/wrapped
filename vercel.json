@@ -4,11 +4,6 @@
       "source": "/",
       "destination": "https://saadgulzar.dev/projects/wrapped",
       "permanent": true
-    },
-    {
-      "source": "/2026",
-      "destination": "https://saadgulzar.dev/projects/wrapped",
-      "permanent": true
     }
   ]
 }

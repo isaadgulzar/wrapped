@@ -188,7 +188,7 @@ export default function CombinedWrapped({ year }: { year: string }) {
     window.history.pushState(
       {},
       '',
-      `/projects/wrapped/wrapped/${year}?tab=${next === 'combined' ? 'githubxai' : 'github'}`
+      `/projects/wrapped/${year}?tab=${next === 'combined' ? 'githubxai' : 'github'}`
     )
   }
 

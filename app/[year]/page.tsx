@@ -1,5 +1,12 @@
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
+import CombinedWrapped from '@/components/CombinedWrapped'
 
-export default function YearPage() {
-  redirect('/')
+export default async function YearPage({
+  params,
+}: {
+  params: Promise<{ year: string }>
+}) {
+  const { year } = await params
+  if (!/^20\d{2}$/.test(year)) notFound()
+  return <CombinedWrapped year={year} />
 }
