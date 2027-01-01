@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="public/wrapped-logo.svg" alt="Wrapped" width="276" height="56">
+    <img src="public/wrapped-logo.svg" alt="wrapped." width="205" height="56">
     <h1>Wrapped</h1>
     <p><strong>Your GitHub and AI coding year, ready to share</strong></p>
 
