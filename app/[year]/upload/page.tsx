@@ -646,7 +646,7 @@ export default function UploadPage({
                                 </button>
                               </div>
                               <div className="relative group">
-                                <div className="bg-gray-900 rounded p-1.5 sm:p-2 pr-8 font-mono text-[10px] sm:text-xs text-green-400 overflow-x-auto">
+                                <div className="bg-gray-900 rounded p-1.5 sm:p-2 font-mono text-[10px] sm:text-xs text-green-400 overflow-x-auto">
                                   {getUsageCommand()} --since {year}0101 --until{' '}
                                   {year}1231 --json &gt; ~/Desktop/my-wrapped-
                                   {year}.json
@@ -703,6 +703,36 @@ export default function UploadPage({
                             <div
                               className={`${platform === 'mac' ? 'hidden' : ''} mb-1 sm:mb-2`}
                             >
+                              <div className="mb-1 flex items-center justify-between gap-2">
+                                <p className="text-gray-400 text-[10px] sm:text-xs">
+                                  <strong>Run this on your terminal:</strong>
+                                </p>
+                                <button
+                                  onClick={() => {
+                                    const cmd =
+                                      windowsShell === 'powershell'
+                                        ? `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "$HOME\\Desktop\\my-wrapped-${year}.json"`
+                                        : `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "%USERPROFILE%\\Desktop\\my-wrapped-${year}.json"`
+                                    copyCommand(cmd, `windows-${windowsShell}`)
+                                  }}
+                                  className="flex items-center gap-1 rounded px-2 py-1 text-[10px] text-gray-400 hover:bg-gray-800 hover:text-white"
+                                >
+                                  <svg
+                                    className="h-3.5 w-3.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                    />
+                                  </svg>
+                                  Copy
+                                </button>
+                              </div>
                               <div className="windows-shell-row mb-2 flex items-center gap-2 sm:gap-3">
                                 <span className="windows-shell-label shrink-0 text-gray-300 text-[10px] sm:text-xs">
                                   🪟{' '}
@@ -734,31 +764,6 @@ export default function UploadPage({
                                     CMD
                                   </button>
                                 </div>
-                                <button
-                                  onClick={() => {
-                                    const cmd =
-                                      windowsShell === 'powershell'
-                                        ? `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "$HOME\\Desktop\\my-wrapped-${year}.json"`
-                                        : `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "%USERPROFILE%\\Desktop\\my-wrapped-${year}.json"`
-                                    copyCommand(cmd, `windows-${windowsShell}`)
-                                  }}
-                                  className="flex items-center gap-1 rounded px-2 py-1 text-[10px] text-gray-400 hover:bg-gray-800 hover:text-white"
-                                >
-                                  <svg
-                                    className="h-3.5 w-3.5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                  >
-                                    <path
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth={2}
-                                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                                    />
-                                  </svg>
-                                  Copy
-                                </button>
                               </div>
                               <div className="relative group">
                                 <div className="bg-gray-900 rounded p-1.5 sm:p-2 pr-8 font-mono text-[10px] sm:text-xs text-green-400 overflow-x-auto">
@@ -766,54 +771,6 @@ export default function UploadPage({
                                     ? `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "$HOME\\Desktop\\my-wrapped-${year}.json"`
                                     : `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "%USERPROFILE%\\Desktop\\my-wrapped-${year}.json"`}
                                 </div>
-                                <button
-                                  onClick={() => {
-                                    const cmd =
-                                      windowsShell === 'powershell'
-                                        ? `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "$HOME\\Desktop\\my-wrapped-${year}.json"`
-                                        : `${getUsageCommand()} --since ${year}0101 --until ${year}1231 --json > "%USERPROFILE%\\Desktop\\my-wrapped-${year}.json"`
-                                    copyCommand(cmd, `windows-${windowsShell}`)
-                                  }}
-                                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-800 rounded transition-colors"
-                                  title="Copy command"
-                                >
-                                  {copiedCommand ===
-                                  `windows-${windowsShell}` ? (
-                                    <svg
-                                      className="w-3.5 h-3.5 text-green-400"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M5 13l4 4L19 7"
-                                      />
-                                    </svg>
-                                  ) : (
-                                    <svg
-                                      className="w-3.5 h-3.5 text-gray-400 group-hover:text-gray-300"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                                      />
-                                    </svg>
-                                  )}
-                                  {copiedCommand ===
-                                    `windows-${windowsShell}` && (
-                                    <span className="text-[10px] font-medium text-green-400">
-                                      Copied
-                                    </span>
-                                  )}
-                                </button>
                               </div>
                             </div>
 
