@@ -163,18 +163,18 @@ export default function CombinedCard({
         </div>
         <div className="min-w-0 rounded-xl bg-slate-700/50 p-3">
           <p className="text-[10px] uppercase tracking-widest text-slate-400">
-            AI tokens
+            Contributions
           </p>
-          <p className="mt-2 truncate text-lg font-bold text-orange-500 sm:text-xl">
-            {formatNumber(ai.totalTokens)}
+          <p className="mt-2 truncate text-lg font-bold text-[#39d353] sm:text-xl">
+            {Number(github.totalTokens || 0).toLocaleString()} 🏆
           </p>
         </div>
         <div className="min-w-0 rounded-xl bg-slate-700/50 p-3">
           <p className="text-[10px] uppercase tracking-widest text-slate-400">
-            Contributions
+            AI tokens
           </p>
           <p className="mt-2 truncate text-lg font-bold text-orange-500 sm:text-xl">
-            {Number(github.totalTokens || 0).toLocaleString()} 🏆
+            {formatNumber(ai.totalTokens)}
           </p>
         </div>
       </div>
